@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import MorphSlider from './MorphSlider';
 
 export const erpStudies = [
@@ -20,12 +19,12 @@ export const erpStudies = [
   },
 ];
 
-function ERPCaseStudies({ activeIndex, onActiveIndexChange, sliderHeight, footerMinHeight }) {
+function ERPCaseStudies({ activeIndex, onActiveIndexChange, sliderHeight, footerMinHeight, items = erpStudies }) {
   return (
     <section className="space-y-8">
       <div className="mb-8 rounded-[28px] border border-[#E4E1E8]/15 bg-[#E4E1E8]/5 p-3 shadow-[0_32px_80px_rgba(18,19,60,0.28)] backdrop-blur-sm">
         <MorphSlider
-          items={erpStudies}
+          items={items}
           activeIndex={activeIndex}
           onActiveIndexChange={onActiveIndexChange}
           transition="melt"

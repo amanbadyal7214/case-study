@@ -116,6 +116,34 @@ function MorphSlider({
   const prev = () => goTo(activeIndex - 1);
   const next = () => goTo(activeIndex + 1);
 
+  const handleDownload = async (event, url) => {
+    event.preventDefault();
+    if (!url || url === '#') return;
+    
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('Network response was not ok');
+      
+      const blob = await response.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      
+      // Extract filename from URL or default
+      const filename = url.split('/').pop() || 'CaseStudy.pdf';
+      link.download = filename;
+      
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(blobUrl);
+    } catch (error) {
+      console.error("Failed to download file securely:", error);
+      // Fallback: just open in new tab
+      window.open(url, '_blank');
+    }
+  };
+
   return (
     <div>
       <div
@@ -180,12 +208,20 @@ function MorphSlider({
 
           <div className="mt-4 flex flex-col gap-3 sm:flex-row">
             <a
-              href={currentItem.websiteUrl || '#'}
-              target={currentItem.websiteUrl ? '_blank' : undefined}
-              rel={currentItem.websiteUrl ? 'noreferrer' : undefined}
+              href={
+                currentItem.websiteUrl && currentItem.websiteUrl.trim() !== ''
+                  ? (currentItem.websiteUrl.startsWith('http://') || currentItem.websiteUrl.startsWith('https://')
+                      ? currentItem.websiteUrl
+                      : `https://${currentItem.websiteUrl}`)
+                  : '#'
+              }
+              target={currentItem.websiteUrl && currentItem.websiteUrl.trim() !== '' ? '_blank' : undefined}
+              rel="noreferrer"
               className="inline-flex items-center justify-center rounded-full border border-[#F38120] bg-[#F38120] px-4 py-2 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
               onClick={(event) => {
-                if (!currentItem.websiteUrl) event.preventDefault();
+                if (!currentItem.websiteUrl || currentItem.websiteUrl.trim() === '') {
+                  event.preventDefault();
+                }
               }}
             >
               Visit Website
@@ -193,12 +229,8 @@ function MorphSlider({
 
             <a
               href={currentItem.caseStudyUrl || '#'}
-              target={currentItem.caseStudyUrl ? '_blank' : undefined}
-              rel={currentItem.caseStudyUrl ? 'noreferrer' : undefined}
               className="inline-flex items-center justify-center rounded-full border border-[#E4E1E8] bg-white px-4 py-2 text-sm font-semibold text-[#23266A] transition-transform hover:-translate-y-0.5"
-              onClick={(event) => {
-                if (!currentItem.caseStudyUrl) event.preventDefault();
-              }}
+              onClick={(event) => handleDownload(event, currentItem.caseStudyUrl)}
             >
               Case Study
             </a>
