@@ -1,14 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Code2, Users, Trophy, ChevronRight, Sparkles } from 'lucide-react';
 import MaskedHeading from './MaskedHeading';
-import CaseStudies, { caseStudies as fallbackWebsiteCaseStudies } from './CaseStudies';
-import AppCaseStudies, { appStudies as fallbackAppStudies } from './AppCaseStudies';
-import ERPCaseStudies, { erpStudies as fallbackErpStudies } from './ERPCaseStudies';
+import { caseStudies as fallbackWebsiteCaseStudies } from './CaseStudies';
+import { appStudies as fallbackAppStudies } from './AppCaseStudies';
+import { erpStudies as fallbackErpStudies } from './ERPCaseStudies';
+import ProjectList from './ProjectList';
 
 function App() {
-  const [selectedWebsiteIndex, setSelectedWebsiteIndex] = useState(0);
-  const [selectedAppIndex, setSelectedAppIndex] = useState(0);
-  const [selectedErpIndex, setSelectedErpIndex] = useState(0);
+  const [selectedCategory, setSelectedCategory] = useState('Website');
 
   const [websiteCaseStudies, setWebsiteCaseStudies] = useState(fallbackWebsiteCaseStudies);
   const [appStudies, setAppStudies] = useState(fallbackAppStudies);
@@ -120,107 +119,36 @@ function App() {
           <div className="text-center max-w-3xl mx-auto mb-12 md:mb-20">
             <p className="mb-3 md:mb-4 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] md:tracking-[0.3em] text-[#F38120]">Our Portfolio</p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 mb-4 md:mb-6 leading-tight">Featured Projects</h2>
-            <p className="text-base sm:text-lg md:text-xl text-slate-600 px-2 sm:px-0">Explore how we've helped businesses transform their operations through innovative technology.</p>
+            <p className="text-base sm:text-lg md:text-xl text-slate-600 px-2 sm:px-0 mb-8">Explore how we've helped businesses transform their operations through innovative technology.</p>
+            
+            <div className="flex justify-center">
+              <select
+                className="w-full max-w-xs rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-900 shadow-sm outline-none transition focus:border-[#F38120] focus:ring-1 focus:ring-[#F38120] cursor-pointer"
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+              >
+                <option value="Website">Websites</option>
+                <option value="App">Mobile Apps</option>
+                <option value="ERP">ERP Systems</option>
+              </select>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-8 2xl:gap-10 mb-16 md:mb-24">
-            {/* Website Case Studies */}
-            <div className="p-0 sm:p-2 lg:p-4 w-full overflow-hidden">
-              <div className="mb-6 md:mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between text-center sm:text-left">
-                <div>
-                  <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">Websites</h3>
-                </div>
-
-                <label className="mx-auto w-full sm:max-w-[180px] text-left text-sm font-bold text-slate-600 sm:mx-0">
-                  Select Project
-                  <select
-                    className="mt-2 w-full rounded-full border border-slate-200 bg-slate-50 px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-bold text-slate-900 shadow-sm outline-none transition focus:border-[#F38120] focus:ring-1 focus:ring-[#F38120] cursor-pointer"
-                    value={selectedWebsiteIndex}
-                    onChange={(event) => setSelectedWebsiteIndex(Number(event.target.value))}
-                  >
-                    {websiteCaseStudies.map((item, index) => (
-                      <option key={item.caption} value={index}>
-                        {item.caption}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+          <div className="flex flex-col gap-10 mb-16 md:mb-24 w-full">
+            {/* Dynamic Category List */}
+            <div className="w-full">
+              <div className="mb-6 md:mb-8 text-center sm:text-left">
+                <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
+                  {selectedCategory === 'Website' ? 'Websites' : selectedCategory === 'App' ? 'Mobile Apps' : 'ERP Systems'}
+                </h3>
               </div>
-              <div className="w-full">
-                <CaseStudies
-                  activeIndex={selectedWebsiteIndex}
-                  onActiveIndexChange={setSelectedWebsiteIndex}
-                  sliderHeight="clamp(280px, 30vw, 420px)"
-                  footerMinHeight={120}
-                  items={websiteCaseStudies}
-                />
-              </div>
-            </div>
-
-            {/* App Case Studies */}
-            <div className="p-0 sm:p-2 lg:p-4 w-full overflow-hidden">
-              <div className="mb-6 md:mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between text-center sm:text-left">
-                <div>
-                  <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">Mobile Apps</h3>
-                </div>
-
-                <label className="mx-auto w-full sm:max-w-[180px] text-left text-sm font-bold text-slate-600 sm:mx-0">
-                  Select Project
-                  <select
-                    className="mt-2 w-full rounded-full border border-slate-200 bg-slate-50 px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-bold text-slate-900 shadow-sm outline-none transition focus:border-[#F38120] focus:ring-1 focus:ring-[#F38120] cursor-pointer"
-                    value={selectedAppIndex}
-                    onChange={(event) => setSelectedAppIndex(Number(event.target.value))}
-                  >
-                    {appStudies.map((item, index) => (
-                      <option key={item.caption} value={index}>
-                        {item.caption}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-              <div className="w-full">
-                <AppCaseStudies
-                  activeIndex={selectedAppIndex}
-                  onActiveIndexChange={setSelectedAppIndex}
-                  sliderHeight="clamp(280px, 30vw, 420px)"
-                  footerMinHeight={120}
-                  items={appStudies}
-                />
-              </div>
-            </div>
-
-            {/* ERP Case Studies */}
-            <div className="p-0 sm:p-2 lg:p-4 w-full overflow-hidden">
-              <div className="mb-6 md:mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between text-center sm:text-left">
-                <div>
-                  <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">ERP Systems</h3>
-                </div>
-
-                <label className="mx-auto w-full sm:max-w-[180px] text-left text-sm font-bold text-slate-600 sm:mx-0">
-                  Select Project
-                  <select
-                    className="mt-2 w-full rounded-full border border-slate-200 bg-slate-50 px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-bold text-slate-900 shadow-sm outline-none transition focus:border-[#F38120] focus:ring-1 focus:ring-[#F38120] cursor-pointer"
-                    value={selectedErpIndex}
-                    onChange={(event) => setSelectedErpIndex(Number(event.target.value))}
-                  >
-                    {erpStudies.map((item, index) => (
-                      <option key={item.caption} value={index}>
-                        {item.caption}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-              <div className="w-full">
-                <ERPCaseStudies
-                  activeIndex={selectedErpIndex}
-                  onActiveIndexChange={setSelectedErpIndex}
-                  sliderHeight="clamp(280px, 30vw, 420px)"
-                  footerMinHeight={120}
-                  items={erpStudies}
-                />
-              </div>
+              <ProjectList 
+                items={
+                  selectedCategory === 'Website' ? websiteCaseStudies : 
+                  selectedCategory === 'App' ? appStudies : 
+                  erpStudies
+                } 
+              />
             </div>
           </div>
         </section>
